@@ -6,17 +6,16 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:01:04 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/02 16:58:36 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:39:57 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/* #include 
+#include "get_next_line.h"
 
-char *get_next_line(int fd);
- */
-
-#include "stdio.h"
-#include <fcntl.h>
+char *get_next_line(int fd)
+{
+	
+}
 
 int main()
 {
