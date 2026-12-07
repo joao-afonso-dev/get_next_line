@@ -6,7 +6,7 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:33:33 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/04 19:08:10 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:09:38 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,7 @@
 # include <stdlib.h>
 
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE 42
-# endif
-
-# ifndef SEPARATOR
-#  define SEPARATOR '\n'
+#  define BUFFER_SIZE 10000000
 # endif
 
 size_t			ft_strlen(const char *str);
@@ -32,5 +28,6 @@ void			*ft_calloc(size_t count, size_t size);
 unsigned int	ft_findsep(char *s);
 char			*ft_strjoin(const char *s1, const char *s2);
 char			*ft_substr(char const *s, unsigned int start, size_t len);
+char			*get_next_line(int fd);
 
 #endif

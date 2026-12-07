@@ -6,7 +6,7 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:41:11 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/04 19:03:28 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:41:31 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,10 @@
 
 size_t	ft_strlen(const char *str)
 {
-	int	num;
+	size_t	num;
 
+	if (!str)
+		return (0);
 	num = 0;
 	while (str[num])
 		num++;
@@ -30,7 +32,7 @@ void	*ft_calloc(size_t count, size_t size)
 	i = 0;
 	tmp = malloc(count * size);
 	if (!tmp)
-		return (0);
+		return (NULL);
 	while (i < count * size)
 		tmp[i++] = 0;
 	return (tmp);
@@ -41,9 +43,9 @@ unsigned int	ft_findsep(char *s)
 	size_t	i;
 
 	i = 0;
-	while (s && s[i] && s[i++] != SEPARATOR)
+	while (s && s[i] && s[i] != '\n')
 		i++;
-	return (s && s[i] == SEPARATOR);
+	return (s && s[i] == '\n');
 }
 
 char	*ft_strjoin(const char *s1, const char *s2)
@@ -58,12 +60,12 @@ char	*ft_strjoin(const char *s1, const char *s2)
 				+ ft_strlen((char *)s2) + 1), sizeof(char));
 	if (!res)
 		return (NULL);
-	while (s1[i])
+	while (s1 && s1[i])
 	{
 		res[i] = s1[i];
 		i++;
 	}
-	while (s2[z])
+	while (s2 && s2[z])
 	{
 		res[i] = s2[z];
 		i++;
@@ -99,8 +101,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	return (str);
 }
-
-/* int	main(void)
+/* 
+int	main(void)
 {
 	char	*teste = "getter robo";
 	printf("%s\n", teste);
