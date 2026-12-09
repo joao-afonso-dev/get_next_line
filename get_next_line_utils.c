@@ -6,7 +6,7 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:41:11 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/07 21:41:31 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:05:09 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,12 +101,3 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	return (str);
 }
-/* 
-int	main(void)
-{
-	char	*teste = "getter robo";
-	printf("%s\n", teste);
-	teste = ft_calloc(ft_strlen(teste), sizeof(char));
-	printf("%s\n", teste);
-	return (0);
-} */

@@ -6,11 +6,18 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:01:04 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/09 01:19:43 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:58:22 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+static char	*ft_free_null(char *a, char *b)
+{
+	free(a);
+	free(b);
+	return (NULL);
+}
 
 static char	*ft_readline(int fd, char *stash)
 {
@@ -20,21 +27,19 @@ static char	*ft_readline(int fd, char *stash)
 
 	temp = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!temp)
-		return (NULL);
+		return (ft_free_null(stash, NULL));
 	bytes = 1;
 	while (ft_findsep(stash) == 0 && bytes > 0)
 	{
 		bytes = read(fd, temp, BUFFER_SIZE);
 		if (bytes == -1)
-		{
-			free(temp);
-			free(stash);
-			return (NULL);
-		}
+			return (ft_free_null(stash, temp));
 		temp[bytes] = '\0';
 		tmp_str = ft_strjoin(stash, temp);
 		free(stash);
 		stash = tmp_str;
+		if (!stash)
+			return (ft_free_null(temp, NULL));
 	}
 	free(temp);
 	return (stash);
@@ -105,18 +110,3 @@ char	*get_next_line(int fd)
 	stash = ft_rest(stash);
 	return (line);
 }
-
-/* int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("file.txt", O_RDONLY);
-	line = get_next_line(fd);
-	while (line)
-	{
-		printf("%s", line);
-		free (line);
-		line = get_next_line(fd);
-	}
-} */
