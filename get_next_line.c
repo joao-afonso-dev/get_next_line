@@ -6,7 +6,7 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:01:04 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/12/07 22:15:54 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/09 01:19:43 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-int	main(void)
+/* int	main(void)
 {
 	int		fd;
 	char	*line;
@@ -119,4 +119,4 @@ int	main(void)
 		free (line);
 		line = get_next_line(fd);
 	}
-}
+} */

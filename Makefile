@@ -6,7 +6,7 @@
 #    By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 15:51:45 by joaooli2          #+#    #+#              #
-#    Updated: 2026/12/02 16:43:56 by joaooli2         ###   ########.fr        #
+#    Updated: 2026/12/09 01:19:59 by joaooli2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,11 @@ NAME = get_next_line.a
 SCRS = get_next_line.c \
 		get_next_line_utils.c \
 
+BONUS_SRCS = get_next_line_bonus.c \
+				get_next_line_utils_bonus.c \
+
 OBJS = $(SCRS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
 .c.o:
 	$(CC) $(CFLAGS) -c $< -o $(<:.c=.o)
@@ -35,7 +39,8 @@ clean:
 fclean: clean
 	$(RM) $(NAME)
 
-bonus: all
+bonus: $(BONUS_OBJS)
+	ar rcs $(NAME) $(BONUS_OBJS)
 
 re: fclean all
 
